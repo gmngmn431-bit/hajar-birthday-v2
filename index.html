@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>إلى أختي هاجر · 23</title>
+  <meta name="description" content="هدية عيد ميلاد لأختي هاجر — فانوس صغير مليء بالرسائل والذكريات.">
+  <meta name="theme-color" content="#f5ecdb">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- يمنع وميض الثيم: يحدد الوضع (فاتح/مظلم) قبل رسم الصفحة -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = JSON.parse(localStorage.getItem('hb:theme')); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- الخطوط: تحتاج إنترنت (Google Fonts). عند غيابها يستعمل المتصفح خطوط النظام العربية تلقائياً -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300..700&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="is-intro">
+
+<!-- ===================== أيقونات (SVG sprite) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.5 8.2 6 8.2-6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 20.5h16M5 20.5v-6.2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6.2"/><path d="M5 16c1.3 1 2.4 1 3.5 0s2.2-1 3.5 0 2.4 1 3.5 0 2.2-1 3.5 0"/><path d="M12 12.3V9M12 7.6c-1-.8-1.1-1.9 0-3 1.1 1.1 1 2.2 0 3z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17.5 5-4.5 3.5 3 3-2.5 4.5 4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.6A8 8 0 1 1 20.5 11.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 9.5 9.5-6.6 2.6-8.9 4.9-9.5 9.5-.6-4.6-2.9-6.9-9.5-9.5 6.6-2.6 8.9-4.9 9.5-9.5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.6"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4.5 4.5 0 1 1 1.2-8.8A5.5 5.5 0 0 1 18.5 8 3.5 3.5 0 0 1 18 15"/><path d="m8.5 17.5-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.5c-3.7 0-6.2-2.4-6.2-5.8 0-2.7 1.7-4.4 3.1-6 .9-1 1.6-2.1 1.7-4 3.2 1.5 5.4 4.5 5.4 7.8.9-.5 1.6-1.4 1.9-2.6 1.3 1.6 2.2 3.5 2.2 5.4 0 3.2-3.3 5.2-8.1 5.2z"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.4 2.1 2.1 3.5 2.1s2.6-.7 3.5-2.1M9 9.6v.3M15 9.6v.3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4c-7 0-12 4-12 10v2l-4 4M8 16h4c5 0 8-5 8-12zM8 14c2-.4 4-1.6 6-4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5M20.5 4v4.5H16M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5M3.5 20v-4.5H8"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 18.5 3 8l5 4 4-6 4 6 5-4-1 10.5zM4.5 21h15"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11M12 9C9.5 9 7.5 8 7.5 6.4S10 4 12 9zm0 0c2.5 0 4.5-1 4.5-2.6S14 4 12 9z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+
+    <!-- فانوس صغير يُستعمل في الشعار وعلامات الرحلة. ألوانه تتبع المتغيرات --lf-* -->
+    <symbol id="lantern-mini" viewBox="0 0 40 70">
+      <circle cx="20" cy="4" r="2.6" fill="none" stroke="var(--lf-metal, currentColor)" stroke-width="1.6"/>
+      <path d="M20 9c3 3 9 5 10.5 11h-21C11 14 17 12 20 9z" fill="var(--lf-metal, currentColor)"/>
+      <rect x="8" y="20" width="24" height="3" rx="1.2" fill="var(--lf-metal, currentColor)"/>
+      <path d="M10 23h20l-2.4 28H12.4z" fill="var(--lf-glass, #46519a)"/>
+      <ellipse cx="20" cy="39" rx="4" ry="7" fill="var(--lf-flame, transparent)"/>
+      <path d="M16 23 15.4 51M24 23l.6 28M20 23v28" stroke="var(--lf-metal, currentColor)" stroke-width="1.2" opacity=".75"/>
+      <rect x="11" y="51" width="18" height="3" rx="1.2" fill="var(--lf-metal, currentColor)"/>
+      <path d="M13.5 54h13L23 62h-6z" fill="var(--lf-metal, currentColor)"/>
+      <circle cx="20" cy="65" r="2" fill="var(--lf-metal, currentColor)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+<div class="bg-pattern" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- ===================== الافتتاحية: إشعال الفانوس ===================== -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="intro-stars" aria-hidden="true"></div>
+  <button class="intro-skip" id="intro-skip" type="button">تخطّي</button>
+
+  <div class="intro-lantern" id="intro-lantern" style="--glow:0">
+    <div class="intro-chain" aria-hidden="true"></div>
+    <button class="lantern-hit" id="lantern-hit" type="button" aria-describedby="intro-hint">
+      <svg class="lantern-svg" viewBox="0 0 160 250" aria-hidden="true">
+        <defs>
+          <radialGradient id="lg-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff6d2" stop-opacity="1"/>
+            <stop offset=".4" stop-color="#ffc85f" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="lg-metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6d27a"/><stop offset=".55" stop-color="#c88a2b"/><stop offset="1" stop-color="#85541a"/>
+          </linearGradient>
+        </defs>
+        <circle class="lantern-aura" cx="80" cy="128" r="76" fill="url(#lg-glow)"/>
+        <circle cx="80" cy="12" r="7" fill="none" stroke="url(#lg-metal)" stroke-width="3.4"/>
+        <path d="M80 20c14 11 36 19 40 44H40c4-25 26-33 40-44z" fill="url(#lg-metal)"/>
+        <rect x="34" y="64" width="92" height="9" rx="3.5" fill="url(#lg-metal)"/>
+        <path d="M40 73h80l-8 104H48z" fill="#27306e"/>
+        <path class="lantern-warm" d="M40 73h80l-8 104H48z" fill="#ffb94d"/>
+        <path class="lantern-flame" d="M80 106c9 12 15 22 15 33a15 15 0 0 1-30 0c0-11 6-21 15-33z" fill="#fff3c4"/>
+        <path d="M64 73 62 177M96 73l2 104M80 73v104" stroke="url(#lg-metal)" stroke-width="3" opacity=".9"/>
+        <path d="M52 100h56M50 142h60" stroke="url(#lg-metal)" stroke-width="2.4" opacity=".7"/>
+        <rect x="42" y="177" width="76" height="9" rx="3.5" fill="url(#lg-metal)"/>
+        <path d="M50 186h60l-12 22H62z" fill="url(#lg-metal)"/>
+        <circle cx="80" cy="216" r="6" fill="url(#lg-metal)"/>
+        <path d="M80 222v22" stroke="url(#lg-metal)" stroke-width="3" stroke-linecap="round"/>
+        <circle class="lantern-ring-bg" cx="80" cy="125" r="70" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/>
+        <circle class="lantern-ring" cx="80" cy="125" r="70" fill="none" stroke="#ffd47a" stroke-width="3.4" stroke-linecap="round" pathLength="100" transform="rotate(-90 80 125)"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="intro-copy">
+    <p class="intro-eyebrow">إلى أختي هاجر</p>
+    <h1 id="intro-title" class="intro-title">هاد الفانوس ديالك</h1>
+    <p id="intro-hint" class="intro-hint">ضغطي عليه مطولاً باش تشعليه ✨</p>
+    <label class="switch intro-sound">
+      <input type="checkbox" id="intro-sound" checked>
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>مع الموسيقى</span>
+    </label>
+  </div>
+</div>
+
+<!-- ===================== الشريط العلوي ===================== -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#/home" aria-label="الرئيسية">
+    <svg class="brand-lantern" aria-hidden="true"><use href="#lantern-mini"/></svg>
+    <span class="brand-text">هاجر<b>23</b></span>
+  </a>
+  <div class="topbar-actions">
+    <button class="chip" id="stars-chip" type="button" aria-label="النجوم المخفية">
+      <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+      <span id="stars-count">0/6</span>
+    </button>
+    <button class="icon-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى">
+      <svg class="icon"><use href="#i-sound-off"/></svg>
+    </button>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="تبديل الوضع الفاتح / المظلم">
+      <svg class="icon"><use href="#i-moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ===================== الرئيسية ===================== -->
+  <section class="page" id="page-home" data-page="home" hidden>
+    <div class="hero">
+      <div class="hero-arch">
+        <div class="hero-twinkles" aria-hidden="true"></div>
+        <button class="star-spot star-on-dark" data-star="s1" type="button" aria-label="نجمة مخفية" style="top:21%; inset-inline-end:23%"><svg><use href="#i-spark"/></svg></button>
+        <svg class="hero-lantern hero-lantern-a" aria-hidden="true"><use href="#lantern-mini"/></svg>
+        <svg class="hero-lantern hero-lantern-b" aria-hidden="true"><use href="#lantern-mini"/></svg>
+        <p class="hero-kicker" id="hero-kicker"></p>
+        <h2 class="hero-name" id="hero-name"></h2>
+        <div class="hero-age" aria-label="ثلاثة وعشرون"><span id="hero-age"></span></div>
+      </div>
+    </div>
+
+    <article class="card note-card reveal">
+      <h3 class="note-greeting" id="hero-greeting"></h3>
+      <p class="note-body" id="hero-body"></p>
+      <p class="since" id="since" hidden>عرفتك هادي: <strong id="since-value"></strong></p>
+      <p class="signature"><span>—</span> <span id="hero-signature"></span></p>
+    </article>
+
+    <section class="trail" aria-labelledby="trail-title">
+      <div class="trail-head reveal">
+        <h3 id="trail-title" class="section-title">رحلتك الصغيرة</h3>
+        <p class="muted">شعلي الفوانيس واحد بواحد <span class="trail-count" id="trail-count">0/6</span></p>
+      </div>
+      <ol class="trail-list" id="trail-list"></ol>
+      <a class="stop stop-talk reveal" href="#/talk">
+        <span class="stop-badge"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <span class="stop-body"><strong>جا دورك</strong><small>كتبي ليا ولا سجلي ليا أوديو</small></span>
+        <svg class="icon stop-go" aria-hidden="true"><use href="#i-next"/></svg>
+      </a>
+    </section>
+  </section>
+
+  <!-- ===================== الرسائل ===================== -->
+  <section class="page" id="page-letters" data-page="letters" hidden>
+    <button class="star-spot" data-star="s2" type="button" aria-label="نجمة مخفية" style="top:6px; inset-inline-end:2px"><svg><use href="#i-spark"/></svg></button>
+
+    <header class="page-head">
+      <h2 class="page-title">كلام من القلب</h2>
+      <p class="muted">رسائل كتبتها ليك. افتحيها وحدة بوحدة.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="أقسام الرسائل">
+      <button class="tab" role="tab" id="tab-letters" aria-controls="panel-letters" aria-selected="true" data-tab="letters" type="button">كلام القلب</button>
+      <button class="tab" role="tab" id="tab-moods" aria-controls="panel-moods" aria-selected="false" data-tab="moods" type="button">افتحي عندما</button>
+      <button class="tab" role="tab" id="tab-vault" aria-controls="panel-vault" aria-selected="false" data-tab="vault" type="button">الصندوق السري</button>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-letters" aria-labelledby="tab-letters">
+      <p class="progress-line"><span id="letters-progress">0 من 8</span> رسائل مفتوحة</p>
+      <div class="letters-list" id="letters-list"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-moods" aria-labelledby="tab-moods" hidden>
+      <div class="moods-intro">
+        <h3 class="section-title">كيف حالك دابا؟</h3>
+        <p class="muted">رسائل مخبية ليك باش تقراي كل وحدة فالوقت المناسب.</p>
+      </div>
+      <div class="moods-grid" id="moods-grid"></div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault" hidden>
+      <div class="vault" id="vault">
+        <form class="vault-lock" id="vault-form" autocomplete="off" novalidate>
+          <div class="vault-icon" id="vault-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></div>
+          <h3 class="section-title">منطقة سرية</h3>
+          <p class="muted" id="vault-prompt"></p>
+          <label class="sr-only" for="vault-input">الكود السري</label>
+          <input class="field vault-input" id="vault-input" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="الكود هنا..." aria-describedby="vault-error vault-hint">
+          <p class="form-error" id="vault-error" role="alert" hidden></p>
+          <p class="muted small" id="vault-hint"></p>
+          <button class="btn btn-primary" type="submit">فتح القفل</button>
+        </form>
+        <div class="vault-open" id="vault-open" hidden>
+          <h3 class="section-title vault-title" id="vault-title"></h3>
+          <div class="vault-cards" id="vault-cards"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== الصوتيات ===================== -->
+  <section class="page" id="page-voices" data-page="voices" hidden>
+    <button class="star-spot" data-star="s3" type="button" aria-label="نجمة مخفية" style="bottom:10px; inset-inline-start:18%"><svg><use href="#i-spark"/></svg></button>
+    <header class="page-head">
+      <h2 class="page-title">رسائل بصوت القلب</h2>
+      <p class="muted">اضغطي على زر التشغيل وتابعي الكلمات وهي كتضوي.</p>
+    </header>
+    <div class="voices-list" id="voices-list"></div>
+  </section>
+
+  <!-- ===================== عيد الميلاد ===================== -->
+  <section class="page" id="page-birthday" data-page="birthday" hidden>
+    <header class="page-head">
+      <h2 class="page-title">ميلادك السعيد</h2>
+      <p class="muted" id="bday-wish"></p>
+    </header>
+
+    <div class="stage" id="stage" data-state="ready">
+      <div class="stage-sky" aria-hidden="true"><div class="stage-twinkles"></div></div>
+      <button class="star-spot star-on-dark" data-star="s4" type="button" aria-label="نجمة مخفية" style="top:12%; inset-inline-start:19%"><svg><use href="#i-spark"/></svg></button>
+      <div class="sky-lanterns" id="sky-lanterns" aria-hidden="true"></div>
+      <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+      <svg class="cake" id="cake" viewBox="0 0 320 300" role="img" aria-label="كعكة عيد ميلاد بثلاث وعشرين شمعة"></svg>
+      <p class="stage-message" id="stage-message" aria-live="polite"></p>
+    </div>
+
+    <div class="blow" id="blow">
+      <button class="blow-btn" id="blow-btn" type="button" aria-describedby="blow-hint">
+        <svg class="blow-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="blow-ring-bg" cx="50" cy="50" r="46"/>
+          <circle class="blow-ring-fg" id="blow-ring" cx="50" cy="50" r="46" pathLength="100"/>
+        </svg>
+        <span class="blow-label">نفخ 💨</span>
+      </button>
+      <p class="muted small" id="blow-hint"></p>
+    </div>
+
+    <article class="card birthday-letter" id="bday-letter" hidden>
+      <h3 class="cheer" id="bday-cheer"></h3>
+      <div class="letter-paper">
+        <h4 id="bday-letter-title"></h4>
+        <div id="bday-letter-body"></div>
+        <p class="signature"><span>—</span> <span class="sig-name"></span></p>
+      </div>
+      <div class="your-turn">
+        <p id="bday-yourturn"></p>
+        <label class="sr-only" for="bday-reply">كلمتك</label>
+        <textarea class="field" id="bday-reply" rows="3" maxlength="1500" placeholder="كتبي هنا..."></textarea>
+        <p class="form-error" id="bday-error" role="alert" hidden></p>
+        <div class="row">
+          <button class="btn btn-primary" id="bday-send" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>صيفطي ليا</span></button>
+          <button class="btn btn-ghost" id="bday-again" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span>شعلي الشموع من جديد</span></button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== الذكريات ===================== -->
+  <section class="page" id="page-memories" data-page="memories" hidden>
+    <button class="star-spot" data-star="s5" type="button" aria-label="نجمة مخفية" style="bottom:8px; inset-inline-end:22%"><svg><use href="#i-spark"/></svg></button>
+    <header class="page-head">
+      <h2 class="page-title">كبسولة الذكريات</h2>
+      <p class="muted" id="memories-note"></p>
+    </header>
+    <div class="chips" id="memory-filters" role="group" aria-label="تصفية الصور"></div>
+    <div class="memories" id="memories"></div>
+    <p class="credit">الصور من <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></p>
+  </section>
+
+  <!-- ===================== هضري معايا ===================== -->
+  <section class="page" id="page-talk" data-page="talk" hidden>
+    <button class="star-spot" data-star="s6" type="button" aria-label="نجمة مخفية" style="bottom:12px; inset-inline-start:12%"><svg><use href="#i-spark"/></svg></button>
+    <header class="page-head">
+      <h2 class="page-title" id="talk-title"></h2>
+      <p class="muted" id="talk-intro"></p>
+    </header>
+
+    <div class="tabs tabs-3" role="tablist" aria-label="طريقة الإرسال">
+      <button class="tab" role="tab" id="ttab-wish" aria-controls="tpanel-wish" aria-selected="true" data-ttab="wish" type="button">أمنية</button>
+      <button class="tab" role="tab" id="ttab-msg" aria-controls="tpanel-msg" aria-selected="false" data-ttab="msg" type="button">رسالة</button>
+      <button class="tab" role="tab" id="ttab-voice" aria-controls="tpanel-voice" aria-selected="false" data-ttab="voice" type="button">صوت</button>
+    </div>
+
+    <div class="card talk-card">
+      <div class="tabpanel" role="tabpanel" id="tpanel-wish" aria-labelledby="ttab-wish">
+        <label class="label" for="wish-input" id="wish-label"></label>
+        <textarea class="field" id="wish-input" rows="5" maxlength="1500"></textarea>
+        <div class="field-foot"><span class="counter" id="wish-counter">0</span></div>
+        <p class="form-error" id="wish-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="wish-send" type="button"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><span id="wish-btn-text"></span></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tpanel-msg" aria-labelledby="ttab-msg" hidden>
+        <label class="label" for="msg-input" id="msg-label"></label>
+        <textarea class="field" id="msg-input" rows="6" maxlength="1500"></textarea>
+        <div class="field-foot"><span class="counter" id="msg-counter">0</span></div>
+        <p class="form-error" id="msg-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="msg-send" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span id="msg-btn-text"></span></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="tpanel-voice" aria-labelledby="ttab-voice" hidden>
+        <p class="label" id="voice-label"></p>
+        <div class="recorder" id="recorder" data-state="idle">
+          <button class="rec-btn" id="rec-btn" type="button" aria-label="بدء التسجيل">
+            <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>
+          </button>
+          <p class="rec-status" id="rec-status" aria-live="polite">اضغطي للبدء</p>
+          <p class="rec-time" id="rec-time" aria-hidden="true">0:00</p>
+        </div>
+        <div class="rec-preview" id="rec-preview" hidden>
+          <audio id="rec-audio" controls preload="metadata"></audio>
+          <div class="row">
+            <button class="btn btn-primary" id="rec-send" type="button"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>إرسال الأوديو</span></button>
+            <button class="btn btn-ghost" id="rec-discard" type="button"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>مسح وإعادة</span></button>
+          </div>
+        </div>
+        <p class="form-error" id="voice-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== شريط التنقل السفلي ===================== -->
+<nav class="dock" id="dock" aria-label="التنقل الرئيسي">
+  <a class="dock-item" href="#/home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>الرئيسية</span></a>
+  <a class="dock-item" href="#/letters" data-nav="letters"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>رسائل</span></a>
+  <a class="dock-item" href="#/voices" data-nav="voices"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>صوتي</span></a>
+  <a class="dock-item" href="#/birthday" data-nav="birthday"><svg class="icon" aria-hidden="true"><use href="#i-cake"/></svg><span>ميلادك</span></a>
+  <a class="dock-item" href="#/memories" data-nav="memories"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>ذكريات</span></a>
+  <a class="dock-item" href="#/talk" data-nav="talk"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>هضري</span></a>
+</nav>
+
+<!-- ===================== النوافذ ===================== -->
+<!-- ورقة سفلية: «افتحي عندما» -->
+<div class="overlay" id="sheet" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="icon-btn sheet-close" type="button" data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button>
+    <div class="mood-stage" id="mood-stage" data-state="closed">
+      <div class="envelope-wrap" aria-hidden="true">
+        <div class="envelope" id="envelope" data-tone="blue">
+          <div class="env-back"></div>
+          <div class="env-paper"></div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal"><svg class="icon" id="sheet-icon"><use href="#i-heart"/></svg></div>
+        </div>
+      </div>
+      <div class="mood-letter"><div>
+        <article class="paper">
+          <h3 id="sheet-title"></h3>
+          <p id="sheet-text"></p>
+          <p class="signature"><span>—</span> <span class="sig-name"></span></p>
+        </article>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- معرض الصور -->
+<div class="overlay lightbox" id="lightbox" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <div class="lb-dialog" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+    <div class="lb-top">
+      <span class="lb-count" id="lb-count"></span>
+      <button class="icon-btn" type="button" data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="الصورة السابقة"><svg class="icon"><use href="#i-prev"/></svg></button>
+      <figure class="lb-figure" id="lb-figure">
+        <img id="lb-img" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false">
+        <div class="lb-spinner" id="lb-spinner" aria-hidden="true"></div>
+      </figure>
+      <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="الصورة التالية"><svg class="icon"><use href="#i-next"/></svg></button>
+    </div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+</div>
+
+<!-- الجائزة الكبرى -->
+<div class="overlay" id="prize" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <canvas class="confetti" id="prize-confetti" aria-hidden="true"></canvas>
+  <div class="dialog prize-dialog" role="dialog" aria-modal="true" aria-labelledby="prize-title">
+    <button class="icon-btn dialog-close" type="button" data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h3 id="prize-title" class="section-title">🎁 الجائزة الكبرى</h3>
+    <p class="muted">لقيتي النجوم كاملين! خربشي الكارت باش تشوفي الكادو.</p>
+    <div class="scratch" id="scratch">
+      <div class="scratch-prize">
+        <svg class="icon crown" aria-hidden="true"><use href="#i-crown"/></svg>
+        <strong id="prize-text"></strong>
+        <span id="prize-sub"></span>
+      </div>
+      <canvas class="scratch-canvas" id="scratch-canvas"></canvas>
+    </div>
+    <button class="btn btn-ghost" id="scratch-reveal" type="button">كشفي مباشرة</button>
+  </div>
+</div>
+
+<!-- تأكيد الإرسال -->
+<div class="overlay" id="ack" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <div class="dialog ack-dialog" role="dialog" aria-modal="true" aria-labelledby="ack-title">
+    <div class="ack-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <h3 id="ack-title" class="section-title">وصلاتني!</h3>
+    <p class="muted" id="ack-text"></p>
+    <button class="btn btn-primary btn-block" type="button" data-close>واخا 🌸</button>
+  </div>
+</div>
+
+<!-- إشعارات قصيرة -->
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="js/config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/core.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/stars.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/voices.js"></script>
+<script src="js/birthday.js"></script>
+<script src="js/memories.js"></script>
+<script src="js/telegram.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
